@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHITE NOISE — Feel Your Sound | Streetwear</title>
+<meta name="description" content="WHITE NOISE (WHNO) — brand streetwear nato a Roma. Drop limitati, energia pura. Feel Your Sound.">
+<style>
+/* ============ RESET & TOKENS ============ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07050c;
+  --bg-2:#0e0a18;
+  --card:#141021;
+  --card-2:#1b1430;
+  --line:rgba(167,139,250,.16);
+  --violet:#8b5cf6;
+  --lilla:#a78bfa;
+  --pink:#e879f9;
+  --magenta:#d946ef;
+  --orange:#ff5c2b;
+  --text:#ece9f4;
+  --muted:#9a92b2;
+  --chrome:linear-gradient(180deg,#ffffff 0%,#d9d0ef 38%,#8d81ab 50%,#f3edff 62%,#b6aad8 100%);
+  --grad-hot:linear-gradient(90deg,#ff5c2b,#d946ef 55%,#8b5cf6);
+  --font-display:"Arial Black","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-mono:"Courier New",ui-monospace,monospace;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-body);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+::selection{background:var(--magenta);color:#fff}
+
+/* ============ UTILS ============ */
+.wrap{width:min(1160px,92%);margin-inline:auto}
+.mono{font-family:var(--font-mono);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;color:var(--lilla)}
+.section{padding:5.5rem 0}
+.sec-head{margin-bottom:2.8rem}
+.sec-tag{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--pink);border:1px solid var(--line);padding:.35rem .8rem;border-radius:999px;margin-bottom:1rem}
+.sec-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--grad-hot);box-shadow:0 0 8px var(--magenta)}
+.sec-title{font-family:var(--font-display);font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.02;text-transform:uppercase;letter-spacing:-.02em}
+.sec-title .hot{background:var(--grad-hot);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-sub{color:var(--muted);max-width:56ch;margin-top:1rem;font-size:.98rem}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+
+/* ============ HEADER ============ */
+header{
+  position:fixed;inset:0 0 auto;z-index:90;
+  transition:background .35s,box-shadow .35s,border-color .35s;
+  border-bottom:1px solid transparent;
+}
+header.scrolled{background:rgba(7,5,12,.86);backdrop-filter:blur(14px);border-color:var(--line);box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:.65rem}
+.brand svg{width:46px;height:30px}
+.brand-name{font-family:var(--font-display);font-size:1.02rem;letter-spacing:.06em}
+.brand-name small{display:block;font-family:var(--font-mono);font-size:.52rem;letter-spacing:.3em;color:var(--pink);font-weight:400}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:color .25s;position:relative}
+.nav-links a:hover{color:var(--text)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--grad-hot);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:.9rem}
+.cart-btn{position:relative;display:flex;align-items:center;gap:.5rem;border:1px solid var(--line);padding:.5rem .9rem;border-radius:999px;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.14em;transition:border-color .25s,background .25s}
+.cart-btn:hover{border-color:var(--magenta);background:rgba(217,70,239,.08)}
+.cart-count{display:grid;place-items:center;min-width:20px;height:20px;border-radius:999px;background:var(--grad-hot);font-size:.68rem;font-weight:700;color:#fff;padding:0 5px}
+.burger{display:none;flex-direction:column;gap:5px;padding:.4rem}
+.burger span{width:24px;height:2px;background:var(--text);transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;
+  background:
+    radial-gradient(1200px 600px at 75% 12%,rgba(139,92,246,.22),transparent 60%),
+    radial-gradient(900px 500px at 15% 85%,rgba(217,70,239,.14),transparent 60%),
+    radial-gradient(500px 320px at 88% 78%,rgba(255,92,43,.12),transparent 65%),
+    var(--bg);
+}
+.hero::before{ /* scanlines */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#fff 3px 4px);
+}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.7;animation:twinkle 3.4s infinite ease-in-out}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:.9;transform:scale(1.15)}}
+.moon{
+  position:absolute;right:-140px;top:14%;width:480px;height:480px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#4c3b7a,#221740 55%,#0d0918 78%);
+  box-shadow:0 0 100px 8px rgba(167,139,250,.28),inset -34px -30px 90px rgba(0,0,0,.65);
+  animation:drift 12s ease-in-out infinite alternate;
+}
+.moon::after{content:"";position:absolute;inset:-22px;border-radius:50%;border:2px solid rgba(232,121,249,.5);box-shadow:0 0 40px rgba(232,121,249,.45);animation:pulse-ring 5s ease-in-out infinite}
+@keyframes drift{from{transform:translateY(0)}to{transform:translateY(30px)}}
+@keyframes pulse-ring{0%,100%{opacity:.45}50%{opacity:1}}
+.hero-inner{position:relative;z-index:2;padding:8.5rem 0 5rem}
+.hero-kicker{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--lilla);border:1px solid var(--line);padding:.45rem 1rem;border-radius:999px;background:rgba(139,92,246,.07)}
+.hero-kicker b{color:var(--orange);font-weight:700}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(3.4rem,13vw,9.5rem);
+  line-height:.92;text-transform:uppercase;letter-spacing:-.03em;
+  margin:1.4rem 0 .8rem;
+  background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 26px rgba(167,139,250,.3));
+  position:relative;
+}
+.hero h1 .glitch{position:relative;display:inline-block;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .glitch::before,.hero h1 .glitch::after{
+  content:attr(data-t);position:absolute;inset:0;
+  background:var(--grad-hot);-webkit-background-clip:text;background-clip:text;color:transparent;
+  opacity:0;
+}
+.hero h1 .glitch::before{animation:glitchA 5s infinite steps(1)}
+.hero h1 .glitch::after{animation:glitchB 5s infinite steps(1)}
+@keyframes glitchA{0%,93%,100%{opacity:0;transform:none}94%{opacity:.8;transform:translate(-4px,2px)}96%{opacity:0}}
+@keyframes glitchB{0%,95%,100%{opacity:0;transform:none}96%{opacity:.8;transform:translate(4px,-2px)}98%{opacity:0}}
+.hero-tagline{font-family:var(--font-mono);font-size:clamp(.85rem,2.4vw,1.15rem);letter-spacing:.5em;text-transform:uppercase;background:var(--grad-hot);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.hero-copy{color:var(--muted);max-width:46ch;margin:1.6rem 0 2.4rem;font-size:1.02rem}
+.hero-ctas{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.6rem;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;padding:1rem 1.9rem;border-radius:999px;transition:transform .25s,box-shadow .25s,background .25s,border-color .25s}
+.btn-hot{background:var(--grad-hot);color:#fff;font-weight:700;box-shadow:0 8px 30px rgba(217,70,239,.35)}
+.btn-hot:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(217,70,239,.5)}
+.btn-ghost{border:1px solid var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--lilla);background:rgba(139,92,246,.08);transform:translateY(-3px)}
+.wave{display:flex;align-items:flex-end;gap:4px;height:38px;margin-top:3rem}
+.wave i{width:3px;border-radius:2px;background:var(--grad-hot);animation:eq 1.2s ease-in-out infinite}
+@keyframes eq{0%,100%{height:18%}50%{height:100%}}
+
+/* ============ MARQUEE ============ */
+.marquee{border-block:1px solid var(--line);background:var(--bg-2);overflow:hidden;padding:.9rem 0}
+.marquee-track{display:flex;gap:3rem;white-space:nowrap;width:max-content;animation:scroll 26s linear infinite}
+.marquee span{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+.marquee span b{background:var(--grad-hot);-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* ============ DROP / PRODUCTS ============ */
+#drop{background:
+  radial-gradient(800px 400px at 12% 8%,rgba(139,92,246,.1),transparent 60%),
+  var(--bg)}
+.drop-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.grid-products{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.4rem;margin-top:2.6rem}
+.product{
+  background:linear-gradient(180deg,var(--card-2),var(--card));
+  border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s,border-color .35s;
+  display:flex;flex-direction:column;
+}
+.product:hover{transform:translateY(-8px);border-color:rgba(217,70,239,.45);box-shadow:0 24px 50px rgba(0,0,0,.5),0 0 40px rgba(139,92,246,.12)}
+.p-visual{position:relative;aspect-ratio:1/1.04;display:grid;place-items:center;overflow:hidden;
+  background:radial-gradient(320px 220px at 50% 24%,rgba(167,139,250,.3),transparent 65%),
+             radial-gradient(200px 140px at 78% 82%,rgba(255,92,43,.14),transparent 60%),
+             linear-gradient(180deg,#191230,#0c0817)}
+.p-visual .ring{position:absolute;top:12%;width:62%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(232,121,249,.5);box-shadow:0 0 34px rgba(232,121,249,.4);opacity:.85}
+.p-visual svg.tee{width:78%;position:relative;z-index:2;filter:drop-shadow(0 18px 28px rgba(0,0,0,.55));transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.product:hover .p-visual svg.tee{transform:scale(1.05) rotate(-1.5deg)}
+.p-badge{position:absolute;top:12px;left:12px;z-index:3;font-family:var(--font-mono);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;padding:.32rem .7rem;border-radius:999px;background:rgba(7,5,12,.72);border:1px solid var(--line);color:var(--pink);backdrop-filter:blur(6px)}
+.p-badge.hot{background:var(--grad-hot);color:#fff;border:none;font-weight:700}
+.p-body{padding:1.15rem 1.15rem 1.3rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.p-name{font-family:var(--font-display);font-size:.98rem;text-transform:uppercase;letter-spacing:.01em}
+.p-meta{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.p-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.p-price{font-family:var(--font-display);font-size:1.15rem;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sizes{display:flex;gap:.35rem}
+.size{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:8px;font-family:var(--font-mono);font-size:.66rem;color:var(--muted);transition:.2s}
+.size:hover{border-color:var(--lilla);color:var(--text)}
+.size.on{background:var(--violet);border-color:var(--violet);color:#fff;font-weight:700}
+.add-btn{width:100%;justify-content:center;background:rgba(139,92,246,.12);border:1px solid var(--line);color:var(--text);font-weight:700}
+.add-btn:hover{background:var(--grad-hot);border-color:transparent;transform:translateY(-2px);box-shadow:0 10px 26px rgba(217,70,239,.35)}
+.add-btn.added{background:linear-gradient(90deg,#22c55e,#16a34a);border-color:transparent}
+
+/* ============ VALUES ============ */
+.values{background:var(--bg-2);border-block:1px solid var(--line)}
+.grid-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.3rem}
+.value{border:1px solid var(--line);border-radius:18px;padding:1.7rem 1.5rem;background:linear-gradient(180deg,rgba(139,92,246,.06),transparent);transition:transform .3s,border-color .3s}
+.value:hover{transform:translateY(-5px);border-color:rgba(167,139,250,.4)}
+.value .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(217,70,239,.12);border:1px solid var(--line);margin-bottom:1rem}
+.value .ico svg{width:22px;height:22px;stroke:url(#g-hot)}
+.value h3{font-family:var(--font-display);font-size:.95rem;text-transform:uppercase;margin-bottom:.5rem}
+.value p{color:var(--muted);font-size:.88rem}
+
+/* ============ MANIFESTO ============ */
+#manifesto{position:relative;overflow:hidden}
+#manifesto::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 460px at 82% 40%,rgba(217,70,239,.12),transparent 65%);pointer-events:none}
+.mani-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+.mani-quote{border-left:3px solid;border-image:var(--grad-hot) 1;padding:.9rem 0 .9rem 1.4rem;margin:1.7rem 0;font-family:var(--font-mono);font-size:.92rem;letter-spacing:.04em;color:var(--text);line-height:1.75;text-transform:uppercase}
+.mani-p{color:var(--muted);margin-bottom:1.1rem;font-size:.98rem}
+.mani-p b{color:var(--text)}
+.chaos-card{position:relative;border:1px solid var(--line);border-radius:24px;padding:2.6rem 2.2rem;background:
+  radial-gradient(280px 200px at 70% 20%,rgba(139,92,246,.28),transparent 65%),
+  radial-gradient(220px 160px at 20% 85%,rgba(255,92,43,.16),transparent 60%),
+  linear-gradient(180deg,#171029,#0b0714)}
+.chaos-card .globe{margin:0 auto 1.8rem;width:170px;height:170px;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chaos-line{font-family:var(--font-mono);font-size:.85rem;letter-spacing:.2em;text-transform:uppercase;text-align:center;line-height:2.1}
+.chaos-line b{background:var(--grad-hot);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ============ QUALITY ============ */
+.grid-quality{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1.2rem;margin-top:2.4rem}
+.q-item{border:1px solid var(--line);border-radius:16px;padding:1.5rem;background:var(--card)}
+.q-item .num{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.2em;color:var(--orange);display:block;margin-bottom:.7rem}
+.q-item h4{font-family:var(--font-display);font-size:.88rem;text-transform:uppercase;margin-bottom:.4rem}
+.q-item p{color:var(--muted);font-size:.85rem}
+
+/* ============ REVIEWS ============ */
+#reviews{background:var(--bg-2);border-block:1px solid var(--line)}
+.grid-reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.3rem}
+.review{border:1px solid var(--line);border-radius:18px;padding:1.8rem;background:linear-gradient(180deg,var(--card-2),var(--card));transition:transform .3s,border-color .3s}
+.review:hover{transform:translateY(-5px);border-color:rgba(232,121,249,.4)}
+.stars-row{color:var(--orange);letter-spacing:.2em;margin-bottom:.9rem;font-size:.85rem}
+.review p{color:var(--text);font-size:.93rem;margin-bottom:1.2rem}
+.reviewer{display:flex;align-items:center;gap:.8rem}
+.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-display);font-size:.8rem;color:#fff;background:var(--grad-hot)}
+.reviewer b{display:block;font-size:.85rem}
+.reviewer span{font-family:var(--font-mono);font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+/* ============ COMMUNITY / NEWSLETTER ============ */
+.community-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:clamp(2.2rem,6vw,4.5rem);text-align:center;background:
+  radial-gradient(560px 320px at 50% -10%,rgba(139,92,246,.35),transparent 65%),
+  radial-gradient(400px 240px at 90% 100%,rgba(255,92,43,.14),transparent 60%),
+  linear-gradient(180deg,#161027,#0a0713)}
+.community-card h2{font-family:var(--font-display);font-size:clamp(1.7rem,4.6vw,2.9rem);text-transform:uppercase;line-height:1.05;margin-bottom:.9rem}
+.community-card h2 span{background:var(--grad-hot);-webkit-background-clip:text;background-clip:text;color:transparent}
+.community-card p{color:var(--muted);max-width:52ch;margin:0 auto 2rem}
+.news-form{display:flex;gap:.7rem;max-width:460px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+.news-form input{flex:1;min-width:230px;background:rgba(7,5,12,.65);border:1px solid var(--line);border-radius:999px;padding:1rem 1.4rem;color:var(--text);font-family:var(--font-mono);font-size:.8rem;letter-spacing:.06em;outline:none;transition:border-color .25s}
+.news-form input:focus{border-color:var(--magenta)}
+.news-ok{display:none;margin-top:1.1rem;font-family:var(--font-mono);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:#4ade80}
+
+/* ============ FOOTER ============ */
+footer{padding:4rem 0 2.2rem;border-top:1px solid var(--line);background:var(--bg)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem}
+.foot-brand p{color:var(--muted);font-size:.88rem;max-width:34ch;margin-top:1rem}
+.foot-h{font-family:var(--font-mono);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--pink);margin-bottom:1.1rem}
+.foot-list{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.foot-list a,.foot-list li{color:var(--muted);font-size:.88rem;transition:color .25s}
+.foot-list a:hover{color:var(--text)}
+.soc-row{display:flex;gap:.8rem;margin-top:1.4rem}
+.soc{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);display:grid;place-items:center;transition:.25s}
+.soc:hover{border-color:var(--magenta);background:rgba(217,70,239,.1);transform:translateY(-3px)}
+.soc svg{width:18px;height:18px;fill:var(--text)}
+.foot-bottom{border-top:1px solid var(--line);padding-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-family:var(--font-mono);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.foot-bottom b{background:var(--grad-hot);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ============ CART DRAWER ============ */
+.overlay{position:fixed;inset:0;background:rgba(4,3,8,.66);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:98}
+.overlay.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(400px,92vw);background:var(--bg-2);border-left:1px solid var(--line);z-index:99;transform:translateX(105%);transition:transform .45s cubic-bezier(.22,.61,.36,1);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:1.3rem 1.4rem;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-family:var(--font-display);font-size:.95rem;text-transform:uppercase;letter-spacing:.06em}
+.drawer-close{font-size:1.5rem;color:var(--muted);transition:color .2s;line-height:1}
+.drawer-close:hover{color:var(--text)}
+.drawer-items{flex:1;overflow-y:auto;padding:1.2rem 1.4rem;display:flex;flex-direction:column;gap:1rem}
+.cart-empty{margin:auto;text-align:center;color:var(--muted);font-family:var(--font-mono);font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;line-height:2.2}
+.c-item{display:flex;gap:.9rem;border:1px solid var(--line);border-radius:14px;padding:.8rem;background:var(--card)}
+.c-thumb{width:58px;height:58px;border-radius:10px;flex-shrink:0;display:grid;place-items:center;background:radial-gradient(60px 40px at 50% 30%,rgba(167,139,250,.35),transparent 70%),#100b1e}
+.c-thumb svg{width:70%}
+.c-info{flex:1;min-width:0}
+.c-info b{font-size:.82rem;display:block;text-transform:uppercase;font-family:var(--font-display);letter-spacing:.01em}
+.c-info .mono{font-size:.6rem}
+.c-qty{display:flex;align-items:center;gap:.6rem;margin-top:.45rem}
+.c-qty button{width:22px;height:22px;border:1px solid var(--line);border-radius:6px;display:grid;place-items:center;font-size:.85rem;color:var(--muted);transition:.2s}
+.c-qty button:hover{color:#fff;border-color:var(--lilla)}
+.c-qty span{font-family:var(--font-mono);font-size:.78rem}
+.c-price{font-family:var(--font-display);font-size:.85rem;white-space:nowrap}
+.c-remove{color:var(--muted);font-size:.62rem;font-family:var(--font-mono);letter-spacing:.12em;text-transform:uppercase;margin-top:.4rem;transition:color .2s}
+.c-remove:hover{color:var(--orange)}
+.drawer-foot{border-top:1px solid var(--line);padding:1.3rem 1.4rem;display:flex;flex-direction:column;gap:1rem}
+.total-row{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
+.total-row b{font-family:var(--font-display);font-size:1.2rem;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:0}
+.checkout-note{font-family:var(--font-mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-align:center}
+
+/* toast */
+.toast{position:fixed;bottom:1.6rem;left:50%;transform:translate(-50%,140%);z-index:100;background:var(--card-2);border:1px solid rgba(217,70,239,.5);border-radius:999px;padding:.8rem 1.6rem;font-family:var(--font-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;transition:transform .45s cubic-bezier(.22,.61,.36,1);box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.toast.on{transform:translate(-50%,0)}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:900px){
+  .mani-grid{grid-template-columns:1fr;gap:2.4rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .moon{width:330px;height:330px;right:-120px;top:8%}
+}
+@media (max-width:720px){
+  .section{padding:4rem 0}
+  .nav-links{
+    position:fixed;inset:68px 0 auto;flex-direction:column;gap:0;
+    background:rgba(7,5,12,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .4s ease;
+  }
+  .nav-links.open{max-height:320px}
+  .nav-links li{border-top:1px solid var(--line)}
+  .nav-links a{display:block;padding:1.1rem 6%;font-size:.8rem}
+  .nav-links a::after{display:none}
+  .burger{display:flex}
+  .cart-btn .cart-label{display:none}
+  .hero-inner{padding-top:7.5rem}
+  .foot-grid{grid-template-columns:1fr}
+  .drop-head{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- SVG defs: logo squiggle + gradients -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="g-hot" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff5c2b"/><stop offset=".55" stop-color="#d946ef"/><stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="g-chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".38" stop-color="#d9d0ef"/><stop offset=".5" stop-color="#8d81ab"/><stop offset=".62" stop-color="#f3edff"/><stop offset="1" stop-color="#b6aad8"/>
+    </linearGradient>
+    <linearGradient id="g-chromepink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe3fb"/><stop offset=".45" stop-color="#e9a8f0"/><stop offset=".55" stop-color="#a06bc4"/><stop offset="1" stop-color="#f5d6ff"/>
+    </linearGradient>
+    <!-- squiggle logo (onda WN) -->
+    <g id="squiggle">
+      <path d="M6 40 C2 24 14 12 24 16 C34 20 28 38 20 44 C14 48 10 46 12 38 M22 30 C26 18 34 10 40 14 C46 18 40 30 46 32 C52 34 56 20 64 16 C72 12 78 18 74 28 C70 38 62 44 58 38 C54 32 62 22 72 20 C82 18 90 24 87 34 C84 44 76 48 72 42"
+        fill="none" stroke-linecap="round" stroke-width="7"/>
+    </g>
+    <!-- t-shirt shape -->
+    <g id="tee-shape">
+      <path d="M78 18 L98 8 C104 16 128 16 134 8 L154 18 L182 40 L166 66 L150 56 L150 158 C150 164 146 168 140 168 L92 168 C86 168 82 164 82 158 L82 56 L66 66 L50 40 Z"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="White Noise — home">
+      <svg viewBox="0 0 92 56"><use href="#squiggle" stroke="url(#g-chrome)"/></svg>
+      <span class="brand-name">WHITE NOISE<small>FEEL YOUR SOUND</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#drop">Drop</a></li>
+      <li><a href="#manifesto">Manifesto</a></li>
+      <li><a href="#quality">Qualità</a></li>
+      <li><a href="#reviews">Recensioni</a></li>
+      <li><a href="#contatti">Contatti</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="cart-btn" id="cartOpen" aria-label="Apri carrello">
+        <span class="cart-label">Carrello</span>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <span class="hero-kicker reveal">Est. Roma — Solo online · <b>Moon Vision · Drop 2026</b></span>
+    <h1 class="reveal d1">WHITE<br><span class="glitch" data-t="NOISE">NOISE</span></h1>
+    <div class="hero-tagline reveal d2">Feel Your Sound</div>
+    <p class="hero-copy reveal d2">Il rumore intorno a te non conta. Conta la tua frequenza. Streetwear in edizione limitata, nato a Roma per chi non vuole essere definito dalle aspettative degli altri.</p>
+    <div class="hero-ctas reveal d3">
+      <a href="#drop" class="btn btn-hot">Shop the Drop →</a>
+      <a href="#manifesto" class="btn btn-ghost">Il Manifesto</a>
+    </div>
+    <div class="wave reveal d4" id="wave" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ MARQUEE ============ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Sound is frequency <b>//</b> Frequency is energy <b>//</b> Energy is everything</span>
+    <span><b>WHNO</b> · Moon Vision 2026</span>
+    <span>Feel your sound <b>●</b> Edizione limitata</span>
+    <span>Chaos is the input <b>//</b> Focus is the output</span>
+    <span>Born in Rome <b>●</b> Worldwide shipping</span>
+  </div>
+</div>
+
+<!-- ============ DROP ============ -->
+<section class="section" id="drop">
+  <div class="wrap">
+    <div class="drop-head">
+      <div class="sec-head reveal" style="margin-bottom:0">
+        <span class="sec-tag">Drop 01 — Disponibile ora</span>
+        <h2 class="sec-title">Moon Vision<br><span class="hot">Collection</span></h2>
+        <p class="sec-sub">Capi in edizione limitata e numerata. Quando il drop finisce, finisce. Nessun restock, nessuna replica.</p>
+      </div>
+      <div class="mono reveal d2" style="text-align:right;line-height:2">Pezzi limitati<br><b style="color:var(--orange)">Sold out imminente</b></div>
+    </div>
+
+    <div class="grid-products">
+
+      <!-- Tee black -->
+      <article class="product reveal">
+        <div class="p-visual">
+          <span class="ring"></span>
+          <span class="p-badge hot">Best seller</span>
+          <svg class="tee" viewBox="0 0 232 180">
+            <use href="#tee-shape" fill="#17141f" stroke="#2c2440" stroke-width="2"/>
+            <g transform="translate(78,52) scale(.83)">
+              <use href="#squiggle" stroke="url(#g-chromepink)" stroke-width="6" transform="scale(.95)"/>
+              <text x="44" y="66" text-anchor="middle" fill="#cbb8e8" font-family="Courier New,monospace" font-size="9" letter-spacing="3">WHITE NOISE</text>
+              <text x="44" y="78" text-anchor="middle" fill="#8d81ab" font-family="Courier New,monospace" font-size="5.5" letter-spacing="2">FEEL YOUR SOUND</text>
+            </g>
+          </svg>
+        </div>
+        <div class="p-body">
+          <h3 class="p-name">Tee Moon Vision — Black Purple</h3>
+          <p class="p-meta">Oversize fit · Cotone pesante 240 gsm</p>
+          <div class="p-row">
+            <span class="p-price">€29,90</span>
+            <div class="sizes" data-sizes><button class="size">S</button><button class="size on">M</button><button class="size">L</button><button class="size">XL</button></div>
+          </div>
+          <button class="btn add-btn" data-add data-name="Tee Moon Vision — Black Purple" data-price="29.90" data-color="#17141f">Aggiungi al carrello</button>
+        </div>
+      </article>
+
+      <!-- Tee white -->
+      <article class="product reveal d1">
+        <div class="p-visual">
+          <span class="ring"></span>
+          <span class="p-badge">Drop 01</span>
+          <svg class="tee" viewBox="0 0 232 180">
+            <use href="#tee-shape" fill="#f2eef8" stroke="#cfc6e0" stroke-width="2"/>
+            <g transform="translate(78,52) scale(.83)">
+              <use href="#squiggle" stroke="url(#g-hot)" stroke-width="6" transform="scale(.95)"/>
+              <text x="44" y="66" text-anchor="middle" fill="#3a3352" font-family="Courier New,monospace" font-size="9" letter-spacing="3">WHITE NOISE</text>
+              <text x="44" y="78" text-anchor="middle" fill="#8d81ab" font-family="Courier New,monospace" font-size="5.5" letter-spacing="2">FEEL YOUR SOUND</text>
+            </g>
+          </svg>
+        </div>
+        <div class="p-body">
+          <h3 class="p-name">Tee Moon Vision — White</h3>
+          <p class="p-meta">Oversize fit · Cotone pesante 240 gsm</p>
+          <div class="p-row">
+            <span class="p-price">€29,90</span>
+            <div class="sizes" data-sizes><button class="size">S</button><button class="size on">M</button><button class="size">L</button><button class="size">XL</button></div>
+          </div>
+          <button class="btn add-btn" data-add data-name="Tee Moon Vision — White" data-price="29.90" data-color="#f2eef8">Aggiungi al carrello</button>
+        </div>
+      </article>
+
+      <!-- Hoodie -->
+      <article class="product reveal d2">
+        <div class="p-visual">
+          <span class="ring"></span>
+          <span class="p-badge">Nuovo arrivo</span>
+          <svg class="tee" viewBox="0 0 232 180">
+            <use href="#tee-shape" fill="#221a38" stroke="#3b2d5e" stroke-width="2"/>
+            <path d="M98 8 C100 24 132 24 134 8 C130 2 102 2 98 8 Z" fill="#2c2148"/>
+            <g transform="translate(78,52) scale(.83)">
+              <use href="#squiggle" stroke="url(#g-chromepink)" stroke-width="6" transform="scale(.95)"/>
+              <text x="44" y="66" text-anchor="middle" fill="#cbb8e8" font-family="Courier New,monospace" font-size="9" letter-spacing="3">WHITE NOISE</text>
+              <text x="44" y="78" text-anchor="middle" fill="#8d81ab" font-family="Courier New,monospace" font-size="5.5" letter-spacing="2">MOON VISION</text>
+            </g>
+          </svg>
+        </div>
+        <div class="p-body">
+          <h3 class="p-name">Hoodie Frequency — Deep Purple</h3>
+          <p class="p-meta">Oversize fit · Felpa 380 gsm brushed</p>
+          <div class="p-row">
+            <span class="p-price">€54,90</span>
+            <div class="sizes" data-sizes><button class="size">S</button><button class="size on">M</button><button class="size">L</button><button class="size">XL</button></div>
+          </div>
+          <button class="btn add-btn" data-add data-name="Hoodie Frequency — Deep Purple" data-price="54.90" data-color="#221a38">Aggiungi al carrello</button>
+        </div>
+      </article>
+
+      <!-- Cap -->
+      <article class="product reveal d3">
+        <div class="p-visual">
+          <span class="ring"></span>
+          <span class="p-badge">Accessori</span>
+          <svg class="tee" viewBox="0 0 232 180">
+            <path d="M56 96 C56 58 88 34 116 34 C144 34 176 58 176 96 L176 104 L56 104 Z" fill="#17141f" stroke="#2c2440" stroke-width="2"/>
+            <path d="M50 104 C60 96 172 96 182 104 C196 112 200 122 194 126 C150 112 82 112 38 126 C32 122 36 112 50 104 Z" fill="#100c18" stroke="#2c2440" stroke-width="2"/>
+            <g transform="translate(88,56) scale(.62)">
+              <use href="#squiggle" stroke="url(#g-chromepink)" stroke-width="8"/>
+            </g>
+          </svg>
+        </div>
+        <div class="p-body">
+          <h3 class="p-name">Cap WHNO — Black</h3>
+          <p class="p-meta">Ricamo 3D · Taglia unica regolabile</p>
+          <div class="p-row">
+            <span class="p-price">€24,90</span>
+            <div class="sizes"><span class="mono" style="font-size:.6rem">One size</span></div>
+          </div>
+          <button class="btn add-btn" data-add data-name="Cap WHNO — Black" data-price="24.90" data-color="#17141f">Aggiungi al carrello</button>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ VALUES ============ -->
+<section class="section values">
+  <div class="wrap">
+    <div class="grid-values">
+      <div class="value reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v4M12 18v4M4 12h4M16 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M6.3 17.7l2.8-2.8M14.9 9.1l2.8-2.8"/></svg></div>
+        <h3>Drop limitati</h3>
+        <p>Ogni collezione è numerata e stampata una sola volta. Zero restock: quello che indossi non torna.</p>
+      </div>
+      <div class="value reveal d1">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h13v10H3zM16 10h3l2 3v4h-5zM7.5 17a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zM17.5 17a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg></div>
+        <h3>Spedizione tracciata</h3>
+        <p>Spediamo in tutta Italia e in Europa con tracking completo. Il tuo drop viaggia al sicuro.</p>
+      </div>
+      <div class="value reveal d2">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9L9.5 8z"/></svg></div>
+        <h3>Qualità premium</h3>
+        <p>Tessuti pesanti, stampe che resistono ai lavaggi, fit oversize studiato. Streetwear fatto per durare.</p>
+      </div>
+      <div class="value reveal d3">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.6-7-10a7 7 0 0 1 14 0c0 5.4-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></div>
+        <h3>Born in Rome</h3>
+        <p>Nato a Roma, cresciuto online. L'energia della strada romana, spedita ovunque tu sia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section class="section" id="manifesto">
+  <div class="wrap mani-grid">
+    <div>
+      <div class="sec-head reveal" style="margin-bottom:1.8rem">
+        <span class="sec-tag">Il Manifesto</span>
+        <h2 class="sec-title">Non è rumore.<br><span class="hot">È il tuo spazio.</span></h2>
+      </div>
+      <p class="mani-p reveal d1">Viviamo in un mondo che non smette mai di parlare. Opinioni, aspettative, immagini e direzioni che qualcuno ha già scelto per noi. Così tante voci che spesso finiamo per <b>dimenticare la nostra</b>.</p>
+      <p class="mani-p reveal d1">White Noise nasce da una domanda semplice: <b>cosa succede quando il rumore si spegne e rimani solo con te stesso?</b></p>
+      <blockquote class="mani-quote reveal d2">È uno spazio bianco dove ognuno è nel suo tempo e nel suo spazio, dove ognuno è lì ed è giusto che sia lì.</blockquote>
+      <p class="mani-p reveal d3">Crediamo che ognuno abbia un proprio suono. Una propria energia. Qualcosa che non deve essere imitato, ma scoperto. Essere diversi non è qualcosa da nascondere: <b>è ciò che rende ogni individuo irripetibile.</b></p>
+      <p class="mani-p reveal d3" style="font-family:var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--pink)">Ti invitiamo a trovare la tua frequenza.</p>
+    </div>
+    <div class="chaos-card reveal d2">
+      <svg class="globe" viewBox="0 0 100 100" fill="none" stroke="url(#g-hot)" stroke-width="1">
+        <circle cx="50" cy="50" r="46"/>
+        <ellipse cx="50" cy="50" rx="46" ry="18"/>
+        <ellipse cx="50" cy="50" rx="46" ry="34"/>
+        <ellipse cx="50" cy="50" rx="18" ry="46"/>
+        <ellipse cx="50" cy="50" rx="34" ry="46"/>
+        <line x1="4" y1="50" x2="96" y2="50"/>
+      </svg>
+      <p class="chaos-line">Chaos is the <b>input</b>.<br>Focus is the <b>output</b>.<br>Find your <b>frequency</b>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUALITY ============ -->
+<section class="section" id="quality" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Materiali & Fit</span>
+      <h2 class="sec-title">Fatto per <span class="hot">durare</span></h2>
+    </div>
+    <div class="grid-quality">
+      <div class="q-item reveal"><span class="num">/ 01</span><h4>Cotone 240 gsm</h4><p>Tessuto pesante e strutturato: cade dritto, non si deforma, si sente addosso.</p></div>
+      <div class="q-item reveal d1"><span class="num">/ 02</span><h4>Stampa hi-density</h4><p>Grafiche chrome effect ad alta densità, testate per resistere a lavaggi ripetuti.</p></div>
+      <div class="q-item reveal d2"><span class="num">/ 03</span><h4>Fit oversize</h4><p>Spalla scesa e corpo ampio, studiato sullo streetwear contemporaneo. Vestibilità true-to-size.</p></div>
+      <div class="q-item reveal d3"><span class="num">/ 04</span><h4>Edizione numerata</h4><p>Ogni capo appartiene a un drop chiuso. Quantità dichiarate, nessuna ristampa.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Community</span>
+      <h2 class="sec-title">Chi lo indossa <span class="hot">lo sente</span></h2>
+    </div>
+    <div class="grid-reviews">
+      <div class="review reveal">
+        <div class="stars-row">★★★★★</div>
+        <p>"La qualità della maglia mi ha stupito: pesante, fit perfetto, e la stampa chrome dal vivo è ancora più bella che in foto. Presa al drop, zero rimpianti."</p>
+        <div class="reviewer"><span class="avatar">GM</span><div><b>Giulia M.</b><span>Roma · Tee Black Purple</span></div></div>
+      </div>
+      <div class="review reveal d1">
+        <div class="stars-row">★★★★★</div>
+        <p>"Finalmente un brand italiano con un'identità vera. Il concept 'feel your sound' non è solo marketing, si vede in ogni dettaglio. Spedizione rapidissima."</p>
+        <div class="reviewer"><span class="avatar">LR</span><div><b>Lorenzo R.</b><span>Milano · Hoodie Frequency</span></div></div>
+      </div>
+      <div class="review reveal d2">
+        <div class="stars-row">★★★★★</div>
+        <p>"Ho scoperto WHNO su Instagram e ho preso la tee bianca. Oversize come piace a me, tessuto top. Aspetto già il prossimo drop."</p>
+        <div class="reviewer"><span class="avatar">SC</span><div><b>Sara C.</b><span>Napoli · Tee White</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY / NEWSLETTER ============ -->
+<section class="section" id="community">
+  <div class="wrap">
+    <div class="community-card reveal">
+      <h2>Il prossimo drop<br><span>non aspetta nessuno</span></h2>
+      <p>Iscriviti alla frequenza WHNO: accesso anticipato ai drop, quantità in anteprima e contenuti riservati alla community. Niente spam, solo segnale.</p>
+      <form class="news-form" id="newsForm">
+        <input type="email" placeholder="La tua email" required aria-label="Email">
+        <button type="submit" class="btn btn-hot">Entra →</button>
+      </form>
+      <p class="news-ok" id="newsOk">✓ Sei dentro. Feel your sound.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contatti">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#top" class="brand">
+          <svg viewBox="0 0 92 56" style="width:52px;height:34px"><use href="#squiggle" stroke="url(#g-chrome)"/></svg>
+          <span class="brand-name">WHITE NOISE<small>FEEL YOUR SOUND</small></span>
+        </a>
+        <p>White Noise non è il rumore intorno a te. È lo spazio dove emerge il tuo vero suono. Streetwear in edizione limitata — nato a Roma, disponibile solo online.</p>
+        <div class="soc-row">
+          <a class="soc" href="https://instagram.com/whnobrand" target="_blank" rel="noopener" aria-label="Instagram @whnobrand">
+            <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.81s-.01 3.54-.07 4.81c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.81.07s-3.54-.01-4.81-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.2 15.54 2.2 15.16 2.2 12s.01-3.54.07-4.81C2.42 3.96 3.93 2.42 7.19 2.27 8.46 2.21 8.84 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 2.2a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm6.44-3.7a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88z"/></svg>
+          </a>
+          <a class="soc" href="#" aria-label="TikTok — in arrivo" title="TikTok — in arrivo">
+            <svg viewBox="0 0 24 24"><path d="M16.6 3c.36 1.98 1.63 3.34 3.66 3.47v2.6c-1.34.13-2.52-.31-3.65-1.13v5.65c0 6.09-6.64 8-9.31 3.63-1.72-2.82-.67-7.76 4.83-7.96v2.75c-.42.07-.87.17-1.28.32-1.24.42-1.95 1.21-1.75 2.6.38 2.66 5.26 3.45 4.85-1.75V3h2.65z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4 class="foot-h">Shop</h4>
+        <ul class="foot-list">
+          <li><a href="#drop">Moon Vision Collection</a></li>
+          <li><a href="#drop">T-shirt</a></li>
+          <li><a href="#drop">Felpe</a></li>
+          <li><a href="#drop">Accessori</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="foot-h">Contatti</h4>
+        <ul class="foot-list">
+          <li>info@whitenoisebrand.it <span class="mono" style="font-size:.55rem">(in attivazione)</span></li>
+          <li>Supporto ordini: via DM Instagram</li>
+          <li>Roma, Italia — solo online</li>
+          <li><a href="https://instagram.com/whnobrand" target="_blank" rel="noopener">IG @whnobrand</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 <b>White Noise</b> — Tutti i diritti riservati</span>
+      <span>Sound is frequency · Frequency is energy</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrello">
+  <div class="drawer-head">
+    <h3>Il tuo carrello</h3>
+    <button class="drawer-close" id="cartClose" aria-label="Chiudi carrello">×</button>
+  </div>
+  <div class="drawer-items" id="drawerItems">
+    <p class="cart-empty">Il carrello è vuoto.<br>Trova la tua frequenza →</p>
+  </div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>Totale</span><b id="cartTotal">€0,00</b></div>
+    <button class="btn btn-hot" style="justify-content:center" id="checkoutBtn">Procedi al checkout</button>
+    <p class="checkout-note">Demo — il checkout verrà collegato al gestionale ordini nella versione finale.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast">Aggiunto al carrello ✓</div>
+
+<script>
+/* ============ HEADER SCROLL ============ */
+const header=document.getElementById('header');
+addEventListener('scroll',()=>header.classList.toggle('scrolled',scrollY>30),{passive:true});
+
+/* ============ MOBILE MENU ============ */
+const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+burger.addEventListener('click',()=>{burger.classList.toggle('open');navLinks.classList.toggle('open')});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');navLinks.classList.remove('open')}));
+
+/* ============ STARS ============ */
+const stars=document.getElementById('stars');
+for(let i=0;i<70;i++){
+  const s=document.createElement('i');
+  s.style.left=Math.random()*100+'%';
+  s.style.top=Math.random()*100+'%';
+  s.style.animationDelay=(Math.random()*3.4)+'s';
+  s.style.transform='scale('+(0.5+Math.random())+')';
+  stars.appendChild(s);
+}
+
+/* ============ EQUALIZER WAVE ============ */
+const wave=document.getElementById('wave');
+for(let i=0;i<34;i++){
+  const b=document.createElement('i');
+  b.style.animationDelay=(i*.07)+'s';
+  b.style.animationDuration=(0.9+Math.random()*.8)+'s';
+  wave.appendChild(b);
+}
+
+/* ============ MARQUEE (duplicate for seamless loop) ============ */
+const track=document.getElementById('marqueeTrack');
+track.innerHTML+=track.innerHTML;
+
+/* ============ REVEAL ON SCROLL ============ */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ============ SIZE SELECTOR ============ */
+document.querySelectorAll('[data-sizes]').forEach(g=>{
+  g.querySelectorAll('.size').forEach(btn=>btn.addEventListener('click',()=>{
+    g.querySelectorAll('.size').forEach(b=>b.classList.remove('on'));
+    btn.classList.add('on');
+  }));
+});
+
+/* ============ CART ============ */
+const cart=[];
+const drawer=document.getElementById('drawer'),overlay=document.getElementById('overlay');
+const cartCount=document.getElementById('cartCount'),cartTotal=document.getElementById('cartTotal');
+const drawerItems=document.getElementById('drawerItems'),toast=document.getElementById('toast');
+const fmt=n=>'€'+n.toFixed(2).replace('.',',');
+
+function openCart(){drawer.classList.add('on');overlay.classList.add('on');document.body.style.overflow='hidden'}
+function closeCart(){drawer.classList.remove('on');overlay.classList.remove('on');document.body.style.overflow=''}
+document.getElementById('cartOpen').addEventListener('click',openCart);
+document.getElementById('cartClose').addEventListener('click',closeCart);
+overlay.addEventListener('click',closeCart);
+addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+
+function renderCart(){
+  const n=cart.reduce((a,i)=>a+i.qty,0);
+  cartCount.textContent=n;
+  cartTotal.textContent=fmt(cart.reduce((a,i)=>a+i.price*i.qty,0));
+  if(!cart.length){drawerItems.innerHTML='<p class="cart-empty">Il carrello è vuoto.<br>Trova la tua frequenza →</p>';return}
+  drawerItems.innerHTML=cart.map((i,idx)=>`
+    <div class="c-item">
+      <div class="c-thumb"><svg viewBox="0 0 232 180"><use href="#tee-shape" fill="${i.color}" stroke="#3b2d5e" stroke-width="3"/></svg></div>
+      <div class="c-info">
+        <b>${i.name}</b>
+        <span class="mono">Taglia ${i.size}</span>
+        <div class="c-qty">
+          <button data-dec="${idx}" aria-label="Diminuisci">−</button><span>${i.qty}</span><button data-inc="${idx}" aria-label="Aumenta">+</button>
+        </div>
+        <button class="c-remove" data-rem="${idx}">Rimuovi</button>
+      </div>
+      <span class="c-price">${fmt(i.price*i.qty)}</span>
+    </div>`).join('');
+  drawerItems.querySelectorAll('[data-inc]').forEach(b=>b.addEventListener('click',()=>{cart[+b.dataset.inc].qty++;renderCart()}));
+  drawerItems.querySelectorAll('[data-dec]').forEach(b=>b.addEventListener('click',()=>{const it=cart[+b.dataset.dec];it.qty>1?it.qty--:cart.splice(+b.dataset.dec,1);renderCart()}));
+  drawerItems.querySelectorAll('[data-rem]').forEach(b=>b.addEventListener('click',()=>{cart.splice(+b.dataset.rem,1);renderCart()}));
+}
+
+let toastTimer;
+document.querySelectorAll('[data-add]').forEach(btn=>btn.addEventListener('click',()=>{
+  const card=btn.closest('.product');
+  const sizeEl=card.querySelector('.size.on');
+  const size=sizeEl?sizeEl.textContent:'Unica';
+  const key=btn.dataset.name+size;
+  const found=cart.find(i=>i.key===key);
+  found?found.qty++:cart.push({key,name:btn.dataset.name,price:+btn.dataset.price,color:btn.dataset.color,size,qty:1});
+  renderCart();
+  btn.classList.add('added');btn.textContent='Aggiunto ✓';
+  setTimeout(()=>{btn.classList.remove('added');btn.textContent='Aggiungi al carrello'},1400);
+  toast.classList.add('on');clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.classList.remove('on'),1800);
+}));
+
+document.getElementById('checkoutBtn').addEventListener('click',()=>{
+  toast.textContent='Checkout demo — verrà attivato al lancio 🚀';
+  toast.classList.add('on');clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{toast.classList.remove('on');toast.textContent='Aggiunto al carrello ✓'},2400);
+});
+
+/* ============ NEWSLETTER ============ */
+document.getElementById('newsForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  document.getElementById('newsOk').style.display='block';
+  e.target.querySelector('input').value='';
+});
+</script>
+</body>
+</html>
